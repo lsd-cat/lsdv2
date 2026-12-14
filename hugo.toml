@@ -104,6 +104,7 @@ cves = [
 ]
 
 external_posts = [
+  { title = "From RCE to flashing: a software-only OpenBMC port on the Supermicro X11SSM-F", url = "https://osservatorionessuno.org/blog/2026/11/from-rce-to-flashing-a-software-only-openbmc-port-on-the-supermicro-x11ssm-f/", date = 2026-11-30T00:00:00+00:00, role = "Author"},
   { title = "UltraMob: Android and iOS Spyware framework", url = "https://osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/", date = 2026-11-30T00:00:00+00:00, role = "Co-Author"},
   { title = "Paper: The SecureDrop Protocol: End-to-End Encrypted Whistleblowing for All", url = "https://dl.acm.org/doi/10.1145/3830454.3832616", date = 2026-07-23T00:00:00+00:00, role = "Co-Author"},
   { title = "Inside Italy’s low-cost spyware economy", url = "https://edri.org/our-work/inside-italys-low-cost-spyware-economy/", date = 2026-05-28T00:00:00+00:00, role = "Co-Author"},
