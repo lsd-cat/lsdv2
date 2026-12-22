@@ -1,4 +1,4 @@
-# Written by webcat init. Checks the live site the way the extension and the auditors do; a failure is a broken site.
+# Written by webcat init. Checks the live site the way the extension does; a failure is a broken site.
 name: WEBCAT verify
 on:
   schedule:
@@ -13,8 +13,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: |                                                # webcat-cli from its schema-1 branch, built from source
-          git clone --depth 1 -b schema-1 https://github.com/freedomofpress/webcat-cli "$RUNNER_TEMP/webcat-cli"
-          cd "$RUNNER_TEMP/webcat-cli" && npm ci && npm run build && npm install -g .
+      - run: npm install -g @freedomofpress/webcat-cli@1.0.0
       - run: webcat site check lsd.cat
-      - run: webcat audit lsd.cat

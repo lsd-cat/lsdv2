@@ -1,5 +1,4 @@
 # Written by webcat init. A pushed tag is a release: build, sign, publish the archive, deploy.
-# The clone must carry the tags: the tag at HEAD is the version, the previous tag is where the history is inherited from.
 name: WEBCAT release
 on:
   push:
@@ -12,9 +11,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          fetch-tags: true
       - name: Install Hugo CLI
         env:
           HUGO_VERSION: 0.168.0
@@ -29,11 +25,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: |                                                # webcat-cli from its schema-1 branch, built from source
-          git clone --depth 1 -b schema-1 https://github.com/freedomofpress/webcat-cli "$RUNNER_TEMP/webcat-cli"
-          cd "$RUNNER_TEMP/webcat-cli" && npm ci && npm run build && npm install -g .
-      # imgs/bg.jpg is rotated hourly on the servers, so it cannot be in the manifest
-      - run: webcat release --type sigstore --exclude imgs/bg.jpg
+      - run: npm install -g @freedomofpress/webcat-cli@1.0.0
+      # the tag is the version; imgs/bg.jpg is rotated hourly on the servers, so it cannot be in the manifest
+      - run: |
+          jq --arg v "$GITHUB_REF_NAME" '.version = $v' webcat.config.json > "$RUNNER_TEMP/cfg" && mv "$RUNNER_TEMP/cfg" webcat.config.json
+          webcat release --type sigstore --exclude imgs/bg.jpg
       - run: gh release create "$GITHUB_REF_NAME" site-*.tar.gz --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
