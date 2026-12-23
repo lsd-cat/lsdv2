@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install -g @freedomofpress/webcat-cli@1.0.0
+      - run: npm install -g @freedomofpress/webcat-cli@1.0
       # the tag is the version; imgs/bg.jpg is rotated hourly on the servers, so it cannot be in the manifest
       - run: |
           jq --arg v "$GITHUB_REF_NAME" '.version = $v' webcat.config.json > "$RUNNER_TEMP/cfg" && mv "$RUNNER_TEMP/cfg" webcat.config.json

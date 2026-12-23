@@ -13,5 +13,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install -g @freedomofpress/webcat-cli@1.0.0
+      - run: npm install -g @freedomofpress/webcat-cli@1.0
       - run: webcat site check lsd.cat
